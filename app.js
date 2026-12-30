@@ -55,7 +55,30 @@ byId('cancelForm').addEventListener('submit', (event) => {
   render();
 });
 
+const STATUS_LABELS = { pending: 'Chờ xác nhận', confirmed: 'Đã xác nhận', cancelled: 'Đã hủy' };
+let historyPhone = '';
+
+function renderHistory() {
+  if (!historyPhone) return;
+  const slots = new Map(loadSlots().map((s) => [s.id, s]));
+  const found = loadBookings().filter((b) => b.phone === historyPhone);
+  byId('noHistory').textContent = found.length ? '' : 'Số này chưa có lịch hẹn nào.';
+  byId('historyList').replaceChildren(...found.map((booking) => {
+    const item = document.createElement('li');
+    const slot = slots.get(booking.slotId);
+    item.textContent = `${slot ? slotLabel(slot) : 'khung giờ đã xóa'} - ${STATUS_LABELS[booking.status]}`;
+    return item;
+  }));
+}
+
+byId('history').addEventListener('submit', (event) => {
+  event.preventDefault();
+  historyPhone = byId('historyPhone').value;
+  renderHistory();
+});
+
 function render() {
+  renderHistory();
   renderOpenSlots();
   renderSlotChoices();
   renderMyBookings();
