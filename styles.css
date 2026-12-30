@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 0 auto; padding: 1rem; }
+input, button, select { font: inherit; padding: .4rem .6rem; margin: .2rem 0; }
+li { margin: .5rem 0; }
+.error { color: #b00020; }
