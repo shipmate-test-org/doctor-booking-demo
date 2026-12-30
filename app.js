@@ -16,9 +16,49 @@ function renderSlotChoices() {
   byId('slot').replaceChildren(...openSlots().map((slot) => new Option(slotLabel(slot), slot.id)));
 }
 
+const TWO_HOURS = 2 * 60 * 60 * 1000;
+let cancellingId = null;
+
+const startsAt = (slot) => new Date(`${slot.date}T${slot.time}`).getTime();
+const canCancel = (slot) => startsAt(slot) - Date.now() >= TWO_HOURS;
+
+function renderMyBookings() {
+  const slots = new Map(loadSlots().map((s) => [s.id, s]));
+  const mine = loadBookings().filter((b) => b.status !== 'cancelled' && slots.has(b.slotId));
+  byId('myBookings').replaceChildren(...mine.map((booking) => {
+    const slot = slots.get(booking.slotId);
+    const item = document.createElement('li');
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.textContent = 'Hủy lịch';
+    cancel.addEventListener('click', () => askToCancel(booking.id, slot));
+    item.append(slotLabel(slot) + ' ', cancel);
+    return item;
+  }));
+}
+
+function askToCancel(id, slot) {
+  const allowed = canCancel(slot);
+  cancellingId = allowed ? id : null;
+  byId('cancelForm').hidden = !allowed;
+  byId('cancelNotice').textContent = allowed ? '' : 'Không thể hủy lịch khi còn dưới 2 giờ trước giờ hẹn.';
+}
+
+byId('cancelForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const reason = byId('reason').value.trim();
+  saveBookings(loadBookings().map((b) => (b.id === cancellingId ? { ...b, status: 'cancelled', reason } : b)));
+  event.target.reset();
+  event.target.hidden = true;
+  byId('bookingDone').textContent = '';
+  byId('cancelNotice').textContent = 'Đã hủy lịch thành công.';
+  render();
+});
+
 function render() {
   renderOpenSlots();
   renderSlotChoices();
+  renderMyBookings();
 }
 
 byId('booking').addEventListener('submit', (event) => {
