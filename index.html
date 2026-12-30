@@ -20,6 +20,13 @@
   </form>
   <p id="bookingError" class="error" role="alert"></p>
   <p id="bookingDone" role="status"></p>
+  <h2>Lịch hẹn của bạn</h2>
+  <p id="cancelNotice" role="status"></p>
+  <ul id="myBookings"></ul>
+  <form id="cancelForm" hidden>
+    <label>Lý do hủy (không bắt buộc) <input id="reason"></label>
+    <button>Xác nhận hủy</button>
+  </form>
   <script src="store.js"></script>
   <script src="app.js"></script>
 </body>
