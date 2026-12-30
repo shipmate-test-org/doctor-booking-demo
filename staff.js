@@ -6,6 +6,7 @@ byId('login').addEventListener('submit', (event) => {
   byId('login').hidden = true;
   byId('panel').hidden = false;
   renderSlots();
+  renderPending();
 });
 
 byId('slotForm').addEventListener('submit', (event) => {
@@ -54,4 +55,22 @@ function edit(slot) {
 function remove(id) {
   saveSlots(loadSlots().filter((s) => s.id !== id));
   renderSlots();
+}
+
+function renderPending() {
+  const slots = new Map(loadSlots().map((s) => [s.id, s]));
+  const pending = loadBookings().filter((b) => b.status === 'pending');
+  byId('noPending').textContent = pending.length ? '' : 'Không có lịch hẹn nào đang chờ.';
+  byId('pending').replaceChildren(...pending.map((booking) => {
+    const item = document.createElement('li');
+    const slot = slots.get(booking.slotId);
+    item.append(`${booking.name} - ${booking.phone} - ${slot ? slotLabel(slot) : 'khung giờ đã xóa'} `,
+      button('Xác nhận', () => confirmBooking(booking.id)));
+    return item;
+  }));
+}
+
+function confirmBooking(id) {
+  saveBookings(loadBookings().map((b) => (b.id === id ? { ...b, status: 'confirmed' } : b)));
+  renderPending();
 }
