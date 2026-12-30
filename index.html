@@ -11,6 +11,15 @@
   <label>Chọn ngày <input type="date" id="day"></label>
   <p id="noSlots" role="status"></p>
   <ul id="openSlots"></ul>
+  <h2>Đặt lịch khám</h2>
+  <form id="booking">
+    <label>Họ tên <input id="name" required></label>
+    <label>Số điện thoại <input id="phone" type="tel" pattern="0[0-9]{9}" required></label>
+    <label>Khung giờ <select id="slot" required></select></label>
+    <button>Gửi yêu cầu</button>
+  </form>
+  <p id="bookingError" class="error" role="alert"></p>
+  <p id="bookingDone" role="status"></p>
   <script src="store.js"></script>
   <script src="app.js"></script>
 </body>
