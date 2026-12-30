@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhân viên y tế - Khung giờ khám</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Khung giờ khám</h1>
+  <form id="login">
+    <label>Tên nhân viên <input id="staffName" required></label>
+    <button>Đăng nhập</button>
+  </form>
+  <main id="panel" hidden>
+    <form id="slotForm">
+      <label>Ngày <input type="date" id="date" required></label>
+      <label>Giờ <input type="time" id="time" required></label>
+      <button id="saveSlot">Thêm khung giờ</button>
+    </form>
+    <p id="slotError" class="error" role="alert"></p>
+    <ul id="slots"></ul>
+  </main>
+  <script src="store.js"></script>
+  <script src="staff.js"></script>
+</body>
+</html>
